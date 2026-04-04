@@ -1,53 +1,50 @@
-package com.sms;
+package com.library;
 
-import com.sms.model.Student;
-import com.sms.service.*;
+import com.library.model.Book;
+import com.library.service.*;
 import java.util.Scanner;
 
 public class Main {
+
     public static void main(String[] args) {
 
-        StudentService service = new StudentServiceImpl();
+        LibraryService service = new LibraryServiceImpl();
         Scanner sc = new Scanner(System.in);
 
         while (true) {
-            System.out.println("\n1.Add 2.View 3.Update 4.Delete 5.Exit");
-            int choice = sc.nextInt();
+            System.out.println("\n1.Add 2.View 3.Issue 4.Return 5.Delete 6.Exit");
+            int ch = sc.nextInt();
 
-            switch (choice) {
+            switch (ch) {
                 case 1:
                     System.out.print("ID: ");
                     int id = sc.nextInt();
                     sc.nextLine();
-                    System.out.print("Name: ");
-                    String name = sc.nextLine();
-                    System.out.print("Marks: ");
-                    double marks = sc.nextDouble();
-                    service.addStudent(new Student(id, name, marks));
+                    System.out.print("Title: ");
+                    String title = sc.nextLine();
+                    service.addBook(new Book(id, title));
                     break;
 
                 case 2:
-                    service.getAllStudents().forEach(System.out::println);
+                    service.getAllBooks().forEach(System.out::println);
                     break;
 
                 case 3:
-                    System.out.print("ID: ");
-                    id = sc.nextInt();
-                    sc.nextLine();
-                    System.out.print("New Name: ");
-                    name = sc.nextLine();
-                    System.out.print("New Marks: ");
-                    marks = sc.nextDouble();
-                    service.updateStudent(id, name, marks);
+                    System.out.print("Book ID: ");
+                    service.issueBook(sc.nextInt());
                     break;
 
                 case 4:
-                    System.out.print("ID: ");
-                    id = sc.nextInt();
-                    service.deleteStudent(id);
+                    System.out.print("Book ID: ");
+                    service.returnBook(sc.nextInt());
                     break;
 
                 case 5:
+                    System.out.print("Book ID: ");
+                    service.deleteBook(sc.nextInt());
+                    break;
+
+                case 6:
                     System.exit(0);
             }
         }
